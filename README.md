@@ -1,200 +1,61 @@
-# ApexPlanet Internship – Task 5
-# StockWise – Smart Inventory Management System
+# StockWise — Smart Inventory Management System
 
-## 📌 Project Overview
+A full-stack capstone project built with HTML, CSS, Vanilla JavaScript, Node.js, Express.js and MySQL.
 
-StockWise is a full-stack Smart Inventory Management System developed as part of **Task 5 of the ApexPlanet Internship**.
+## Features
+- JWT login and registration (the first registered account becomes admin)
+- Dashboard KPIs, monthly revenue chart and low-stock alerts
+- Product and category management
+- Supplier management
+- Stock adjustments and stock movement history
+- Sales creation with transactional stock deduction
+- Purchase receiving with transactional stock increase
+- Reports and CSV export
+- Dark/light theme preference
+- Responsive sidebar, tables and dashboard layout
+- Parameterized SQL queries, password hashing, Helmet and auth rate limiting
 
-The application helps businesses manage inventory, track stock levels, record sales and purchases, monitor expenses, and analyze business performance through an interactive dashboard.
+## Requirements
+- Node.js 18+
+- MySQL 8+
+- npm
 
-## 🎯 Objectives
-
-- Develop a full-stack inventory management application.
-- Implement product and stock management.
-- Manage sales, purchases, and suppliers.
-- Track business expenses.
-- Generate Profit & Loss reports.
-- Provide real-time stock alerts and notifications.
-- Build a responsive and user-friendly dashboard.
-
-## ✨ Features
-
-### 1. Dashboard
-- Overview of inventory and business performance.
-- Sales and purchase summaries.
-- Interactive charts and analytics.
-
-### 2. Product Management
-- Add, edit, and delete products.
-- Manage product categories.
-- Track available stock and product details.
-
-### 3. Sales Management
-- Record customer sales.
-- Manage sales transactions.
-- Validate product stock availability.
-- Generate invoices.
-
-### 4. Purchase Management
-- Record purchases from suppliers.
-- Update inventory after purchases.
-- Maintain purchase records.
-
-### 5. Supplier Management
-- Add and manage supplier details.
-- Maintain supplier information.
-
-### 6. Expense Management
-- Record and manage business expenses.
-- Organize expenses by category.
-- View expense records.
-
-### 7. Profit & Loss Analytics
-- Calculate revenue and cost of goods sold.
-- View gross profit and net profit or loss.
-- Analyze financial performance over selected periods.
-
-### 8. Notification Centre
-- Persistent notification history.
-- Unread notification counter.
-- Low-stock and out-of-stock alerts.
-- Notifications for business activities.
-- Mark notifications as read and manage notification history.
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling and responsive design |
-| JavaScript | Frontend functionality |
-| Node.js | Backend runtime |
-| Express.js | Backend framework and APIs |
-| MySQL | Database management |
-| JWT | Authentication |
-| bcrypt | Password hashing |
-| Chart.js | Dashboard charts |
-| Nodemon | Development server |
-
-## 📂 Project Structure
-
-```text
-StockWise/
-│
-├── database/
-│   └── migrations/
-│
-├── public/
-│   ├── css/
-│   ├── js/
-│   ├── images/
-│   └── index.html
-│
-├── src/
-│   ├── middleware/
-│   ├── routes/
-│   └── config/
-│
-├── .env.example
-├── package.json
-├── server.js
-└── README.md
-```
-
-*Note: The structure above is a simplified overview.*
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-Install the following:
-
-- Node.js
-- MySQL Server
-- Git
-
-### Step 1: Clone the Repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Step 2: Navigate to the Project
-
-```bash
-cd ApexPlanet-Task-5-StockWise/StockWise
-```
-
-### Step 3: Install Dependencies
+## Setup (Windows)
+1. Extract the ZIP.
+2. Open the extracted `StockWise` folder in VS Code.
+3. Open MySQL Workbench or MySQL command line.
+4. Run `database/schema.sql` to create the database and tables.
+5. Copy `.env.example` to `.env`.
+6. Set your MySQL password in `.env` and replace `JWT_SECRET` with a long random secret.
+7. In the project terminal run:
 
 ```bash
 npm install
-```
-
-### Step 4: Configure Environment Variables
-
-Copy the example environment file:
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Open `.env` and configure your MySQL credentials and application settings.
-
-### Step 5: Configure MySQL Database
-
-Create the database:
-
-```sql
-CREATE DATABASE stockwise_db;
-```
-
-Import the main database schema and run the required migration files from the `database/migrations/` folder.
-
-Run each migration only once, in the order specified by the project setup instructions.
-
-### Step 6: Start the Application
-
-```bash
 npm run dev
 ```
 
-### Step 7: Open in Browser
+8. Visit `http://localhost:5000`.
+9. Create the first administrator account from the login screen.
 
-```text
-http://localhost:5000
-```
+## Health check
+Visit `http://localhost:5000/api/health`. It reports API and database status.
 
-## 🔐 Security Features
+## API overview
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `GET /api/dashboard`
+- `GET/POST/PUT/DELETE /api/products`
+- `GET/POST/DELETE /api/categories`
+- `GET/POST/PUT/DELETE /api/suppliers`
+- `GET /api/inventory/movements`, `POST /api/inventory/adjust`
+- `GET/POST /api/sales`
+- `GET/POST /api/purchases`
+- `GET /api/reports`
 
-- JWT-based authentication.
-- Password hashing using bcrypt.
-- Protected API routes.
-- Environment-based configuration.
+All business routes require `Authorization: Bearer <token>`.
 
-## 📊 Project Highlights
-
-- Full-stack web application.
-- MySQL database integration.
-- Interactive dashboard.
-- Inventory and transaction management.
-- Financial reporting.
-- Persistent notification system.
-- Responsive user interface.
-
-## 🎓 Internship Information
-
-**Organization:** ApexPlanet Software Pvt. Ltd.  
-**Program:** Internship  
-**Task:** Task 5  
-**Project:** StockWise – Smart Inventory Management System
-
-## 👨‍💻 Developer
-
-**Developed as part of the ApexPlanet Internship – Task 5.**
-
----
-
-⭐ If you find this project useful, consider giving the repository a star!
+## Important project notes
+- The first account registered becomes `admin`; subsequent self-registrations become `staff`. For a real deployment, public registration should be disabled and staff accounts should be provisioned by an administrator.
+- The UI currently exposes the main workflows for a single product per sale/purchase form. The backend transaction endpoints accept arrays of items, so multi-item forms can be added as an extension.
+- This is an educational capstone starter, not a production-ready ERP. Before production use, add automated tests, stronger role permissions for every write route, audit review, backups, HTTPS, secure cookie-based token storage, CSRF protections if cookie auth is used, and deployment secrets management.
+- Chart.js and Google Fonts are loaded from CDNs; bundle or self-host them if you need fully offline operation or fewer third-party requests.
+- Invoice printing/PDF, returns, supplier editing UI, pagination and barcode scanning are extension opportunities.

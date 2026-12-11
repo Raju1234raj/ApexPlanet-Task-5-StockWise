@@ -1,0 +1,11 @@
+StockWise consolidated update
+
+Retained the existing inventory, sales, purchases, suppliers, expenses, reports, and Profit & Loss features.
+Includes field-level validation/modal fixes and the persistent shared Notification Centre.
+
+IMPORTANT: Existing databases must run both one-time migrations:
+- database/migrations/2026_12_11_profit_loss.sql (only if not already applied)
+- database/migrations/2026_12_11_notifications.sql
+
+See PNL-SETUP.md and NOTIFICATIONS-SETUP.md. Keep your existing .env file and do not overwrite it.
+Run npm install, then npm run dev.
