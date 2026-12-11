@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="StockWise inventory management workspace"><meta name="theme-color" content="#101827">
+<title>StockWise — Inventory Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script><script defer src="/js/app.js"></script><script defer src="/js/validation.js"></script>
+</head>
+<body>
+<div id="authScreen" class="auth-screen"><div class="auth-card">
+ <div class="brand-mark">S</div><p class="eyebrow">INVENTORY CONTROL, SIMPLIFIED</p><h1>Welcome to <span>StockWise</span></h1>
+ <p class="muted">Sign in to manage your inventory workspace.</p>
+ <form id="loginForm"><label>Email address<input name="email" type="email" required autocomplete="username" placeholder="admin@example.com"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label><button class="btn primary full">Sign in <span>→</span></button><p id="authMessage" class="form-message"></p></form>
+ <button id="showRegister" class="text-button">Create your first administrator account</button>
+ <form id="registerForm" class="hidden"><label>Full name<input name="name" required placeholder="Your name"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label><button class="btn primary full">Create account</button></form>
+</div></div>
+<div id="appShell" class="app-shell hidden">
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">S</div><div><strong>StockWise</strong><small>INVENTORY OS</small></div></div>
+ <div class="workspace"><span class="workspace-dot"></span>Workspace<span class="chevron">⌄</span></div><p class="nav-label">WORKSPACE</p>
+ <nav id="mainNav">
+ <button class="nav-item active" data-view="dashboard"><span>▦</span>Dashboard</button><button class="nav-item" data-view="products"><span>▤</span>Products</button>
+ <button class="nav-item" data-view="inventory"><span>◫</span>Inventory</button><button class="nav-item" data-view="sales"><span>↗</span>Sales</button>
+ <button class="nav-item" data-view="purchases"><span>⇣</span>Purchases</button><button class="nav-item" data-view="suppliers"><span>♙</span>Suppliers</button><button class="nav-item" data-view="expenses"><span>−</span>Expenses</button><button class="nav-item" data-view="profit-loss"><span>₹</span>Profit &amp; Loss</button><button class="nav-item" data-view="reports"><span>▥</span>Reports</button>
+ </nav><div class="sidebar-bottom"><p class="nav-label">PREFERENCES</p><button class="nav-item" data-view="settings"><span>⚙</span>Settings</button>
+ <div class="user-mini"><div class="avatar" id="userAvatar">A</div><div><strong id="userName">Administrator</strong><small id="userRole">Admin</small></div><button id="logoutBtn" title="Sign out">↗</button></div></div></aside>
+ <main class="main"><header class="topbar"><button id="menuToggle" class="icon-btn mobile-only" aria-label="Open menu">☰</button><p class="breadcrumb">Workspace <span>/</span> <strong id="pageName">Dashboard</strong></p>
+ <div class="top-actions"><span class="date-label" id="todayLabel"></span><button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button><button id="notificationBell" class="icon-btn notification-bell" aria-label="Open notifications" aria-expanded="false">♢<span id="notificationCount" class="notification-count hidden">0</span></button><span class="profile-chip"><span class="avatar small" id="topAvatar">A</span><span id="topUserName">Admin</span></span></div></header>
+ <section id="viewRoot" class="content"></section><div id="toast" class="toast" role="status"></div><div id="notificationPanel" class="notification-panel hidden" aria-label="Recent notifications"><div class="notification-panel-head"><div><strong>Notifications</strong><small id="notificationSummary">Your workspace activity</small></div><button class="text-button" data-notify="read-all">Mark all read</button></div><div id="notificationPreview" class="notification-list"><div class="empty">Loading notifications…</div></div><div class="notification-panel-foot"><button class="text-button" data-notify="history">Show full history</button></div></div></main></div>
+<dialog id="entityDialog" class="modal"><form method="dialog" id="entityForm"><div class="modal-head"><div><p class="eyebrow">STOCKWISE WORKSPACE</p><h2 id="dialogTitle">Add item</h2></div><button type="button" class="icon-btn" value="cancel" aria-label="Close" data-modal-close>×</button></div><div id="dialogFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn ghost" value="cancel" data-modal-close>Cancel</button><button class="btn primary" id="dialogSubmit" value="default">Save changes</button></div></form></dialog>
+<dialog id="notificationHistoryDialog" class="modal notification-history-modal"><div class="modal-head"><div><p class="eyebrow">STOCKWISE WORKSPACE</p><h2>Notification history</h2></div><button type="button" class="icon-btn" data-notify="close-history" aria-label="Close">×</button></div><div class="history-actions"><select id="notificationFilter" aria-label="Filter notifications"><option value="all">All notifications</option><option value="unread">Unread</option><option value="alerts">Stock alerts</option><option value="activity">Business activity</option></select><button class="btn ghost" data-notify="read-all">Mark all read</button><button class="btn danger" data-notify="clear-all">Clear my history</button></div><div id="notificationHistoryList" class="notification-list history-list"></div></dialog>
+</body></html>
