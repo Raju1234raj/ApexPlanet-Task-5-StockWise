@@ -1,0 +1,8 @@
+const router=require("express").Router(),pool=require("../config/db"),auth=require("../middleware/auth"),log=require("../utils/log");router.use(auth);
+router.get("/movements",async(_q,res,next)=>{try{const [r]=await pool.query("SELECT m.*,p.name product_name,p.sku,u.name user_name FROM stock_movements m JOIN products p ON p.id=m.product_id LEFT JOIN users u ON u.id=m.user_id ORDER BY m.created_at DESC LIMIT 300");res.json(r);}catch(e){next(e);}});
+router.post("/adjust",async(req,res,next)=>{const c=await pool.getConnection();try{const {product_id,change,reason}=req.body,delta=Number(change);if(!product_id||!Number.isInteger(delta)||delta===0)return res.status(400).json({message:"Select a product and enter a non-zero whole-number adjustment."});
+ await c.beginTransaction();const [r]=await c.execute("SELECT id,name,quantity FROM products WHERE id=? FOR UPDATE",[product_id]);if(!r.length){await c.rollback();return res.status(404).json({message:"Product not found."});}
+ const old=r[0].quantity,n=old+delta;if(n<0){await c.rollback();return res.status(400).json({message:"Adjustment would make stock negative."});}
+ await c.execute("UPDATE products SET quantity=? WHERE id=?",[n,product_id]);await c.execute("INSERT INTO stock_movements(product_id,movement_type,quantity,previous_quantity,new_quantity,reason,user_id) VALUES(?,?,?,?,?,?,?)",[product_id,delta>0?"IN":"OUT",Math.abs(delta),old,n,reason||"Manual adjustment",req.user.id]);await c.commit();await log(req.user.id,"Stock adjusted",`${r[0].name}: ${old} → ${n}`);res.json({message:"Stock updated.",previous_quantity:old,new_quantity:n});
+ }catch(e){await c.rollback();next(e);}finally{c.release();}});
+module.exports=router;
